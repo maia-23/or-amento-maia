@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Orçamento Maia Pintura</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div id="form">
+    <h2>Orçamento Maia Pintura</h2>
+
+    <input type="text" id="clientName" placeholder="Nome do cliente" required>
+    <input type="text" id="clientContact" placeholder="Telefone do cliente" required>
+    <textarea id="address" placeholder="Endereço da obra"></textarea>
+
+    <h3>Prazo médio da obra</h3>
+    <input type="text" id="prazoObra" placeholder="Ex: 5 dias úteis">
+
+    <h3>Serviços</h3>
+    <div id="items"></div>
+    <button type="button" onclick="addItem()">+ Adicionar Serviço</button>
+
+    <h3>Fotos do local</h3>
+    <input type="file" id="photoInput" accept="image/*" multiple onchange="addPhotos(event)">
+    <div id="photos"></div>
+
+    <br><br>
+    <button type="button" onclick="generatePDF()">Gerar Orçamento em PDF</button>
+    <button type="button" onclick="enviarWhatsApp()">Enviar pelo WhatsApp</button>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
